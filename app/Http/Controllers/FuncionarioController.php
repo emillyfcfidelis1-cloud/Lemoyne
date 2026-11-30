@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\funcionario;
+use App\Models\FuncionarioToken;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class FuncionarioController extends Controller
 {
@@ -109,4 +111,52 @@ class FuncionarioController extends Controller
             return response()->json(['message' => 'Erro ao deletar funcionário: ', 'erro' => 's', 'msg_erro' => $th->getMessage(), 'erro' => 's'], 200);
         }
     }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required',
+            'senha' => 'required',
+
+        ]);
+
+        $funcionario = funcionario::where('email', $request->email)->first();
+     
+        if ($funcionario) {
+            if ($funcionario->senha == md5($request->senha)) {
+                $funcionario_token = new FuncionarioToken;
+                $funcionario_token->funcionario_id = $funcionario->id;
+                $funcionario_token->token = Hash::make($funcionario->id.$funcionario->email.now());
+                $funcionario_token->valido_ate = now()->addDays(7);
+            
+                $funcionario_token->save();
+
+                return response()->json(['message' => 'Login realizado com sucesso', 'erro' => 'n', 'token' => $funcionario_token->token,'funcionario_id' => $funcionario->id ], 200);
+            } else {
+                return response()->json(['message' => 'Senha incorreta', 'erro' => 's'], 200);
+
+            }
+
+        } else {
+            return response()->json(['message' => 'Usuário não encontrado', 'erro' => 's'], 200);
+        }
+
+    }
+
+     public function logout(Request $request)
+    {
+        $request->validate([
+            'funcionario_id' => 'required|integer|exists:funcionario,id',
+        ]);
+
+        try {
+            $funcionario_token = funcionarioToken::where('funcionario_id', $request->funcionario_id)->first();
+            $funcionario_token->delete();
+
+            return response()->json(['message' => 'Token deletado com sucesso!', 'erro' => 'n'], 200);
+        } catch (\throwable $th) {
+            return response()->json(['message' => 'Erro ao deletar token: ', 'erro' => 's', 'msg_erro' => $th->getMessage(), 'erro' => 's'], 200);
+        }
+}
+
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\card;
+use App\Models\coluna;
 
 class CardController extends Controller
 {
@@ -19,18 +20,24 @@ class CardController extends Controller
         $request->validate([
             'descricao' => 'required',
             'nome' => 'required',
-            'id_funcionario' => 'required',
-            'id_coluna' => 'required'
-
+            'id_coluna' => 'required',
+           
         ]);
 
         try {
 
             $card = new card();
-          
+         
+             if ($request->hasFile('imagem')) {
+             //   dd("AQUI CHEGUEI");
+                $imagem = $request->file('imagem');
+                $caminho = $imagem->store('imagens' , 'public');
+                $card->imagem = $caminho;
+           }
+
             $card->descricao = $request->descricao;
             $card->nome = $request->nome;
-            $card->id_funcionario= $request->id_funcionario;
+            $card->id_funcionario= $request->funcionario_id;
             $card->id_coluna= $request->id_coluna;
          
             $card->save();
@@ -53,6 +60,12 @@ class CardController extends Controller
         ]);
 
         try {
+            $card = new card();
+            if ($request->hasFile('imagem')) {
+                $imagem = $request->file('imagem');
+                $caminho = $imagem->store('public' , 'imagens');
+                $card->imagem = $caminho;
+            }
 
             $card = card::find($request->id);
             $card->descricao = $request->descricao;
@@ -84,4 +97,14 @@ class CardController extends Controller
             return response()->json(['message' => 'Erro ao deletar card ', 'erro' => 's', 'msg_erro' => $th->getMessage(), 'erro' => 's'], 200);
         }
     }
+
+    public function card_cadastro_html(Request $request)
+    {
+
+        $colunas = coluna::all();
+        return view('cadastro_aviso')->with('colunas', $colunas);
+    }
+    
+
+    
 }

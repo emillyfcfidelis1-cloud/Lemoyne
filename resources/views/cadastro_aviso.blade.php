@@ -1,116 +1,61 @@
-@extends('layout.principal')
+<!DOCTYPE html>
+<html lang="e">
 
-@section('title', 'Cadastro de Aviso')
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"
+        integrity="sha512-3j3VU6WC5rPQB4Ld1jnLV7Kd5xr+cq9avvhwqzbH/taCRNURoeEpoPBK9pDyeukwSxwRPJ8fDgvYXd6SkaZ2TA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>Document</title>
+    @vite('resources/js/aviso.js')
+</head>
 
-@section('content')
-
-    <div class="container">
-        <div class="row justify-content-center">
-
-            <!-- CARD FEST VOZ -->
-            <div class="col-md-3" style="margin-top: 80; margin-right: 50px;">
-                <div class="card mt-n3" style="height: 100%;">
-                    <img src="FESTVOZ.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Fest Voz">
-
-                    <div class="card-body p-2">
-                        <h5 class="card-title fs-6 mb-2">FEST VOZ</h5>
-
-                        <p class="card-text small mb-0">
-                            🎤 Fest Voz 2026
-
-                            É o festival estudantil de música que revela os jovens
-                            talentos cantores e compositores do SESI.
-
-                            <br><br>
-
-                            Categorias: Ensino Fundamental I ao Ensino Médio,
-                            divididos por idades (Kids, Teens e Alphas), além de
-                            modalidades de Interpretação, Composição e Grupos Musicais.
-                        </p>
-                        <div class="btn-group" role="group" aria-label="Basic outlined example"
-                            style="width: 15px; height: 30px; margin-top: 35px;">
-                            <button type="button" class="btn btn-outline-dark btn-sm">🗑️</button>
-                            <button type="button" class="btn btn-outline-dark btn-sm">✎</button>
-                        </div>
-                    </div>
-
-                    <div class="card-footer p-2">
-                        <small class="text-body-secondary">
-
-                        </small>
-                    </div>
+<body>
+   
+    <div class="container mt-2">
+        <div class="row justify-content-center d-flex align-items-center">
+            <div class="col-8 row justify-content-center d-flex align-items-center">
+                <div class="col-12">
+                    <label for="titulo">Título:</label>
+                    <input type="text" class="form-control" id="titulo" name="titulo">
                 </div>
-            </div>
-
-
-            <!-- CARD SESI DANCE -->
-            <div class="col-md-3" style="margin-top: 80; margin-right: 50px;">
-                <div class="card h-100">
-                    <img src="SESIDANCE.png" class="card-img-top" style="height: 200px; object-fit: cover;"
-                        alt="SESI Dance">
-
-                    <div class="card-body p-2">
-                        <h5 class="card-title fs-6 mb-2">SESI DANCE</h5>
-
-                        <p class="card-text small mb-0">
-                            💃 SESI DANCE 2026
-
-                            É o festival estudantil de dança que estimula o
-                            desenvolvimento da consciência corporal, a criatividade
-                            e a expressão artística dos alunos da rede SESI-SP.
-
-                            <br><br>
-
-                            Categorias: Kids I, Kids II, Teens e Alphas.
-                        </p>
-                        <div class="btn-group" role="group" aria-label="Basic outlined example"
-                            style="width: 15px; height: 30px; margin-top: 78px;">
-                            <button type="button" class="btn btn-outline-dark btn-sm">🗑️</button>
-                            <button type="button" class="btn btn-outline-dark btn-sm">✎</button>
-                        </div>
-                    </div>
-
-                    <div class="card-footer p-2">
-                        <small class="text-body-secondary">
-
-                        </small>
-                    </div>
+                <div class="col-12">
+                    <label for="descricao" class="form-label">Descrição</label>
+                    <textarea class="form-control" id="descricao" name="descricao"></textarea>
                 </div>
-            </div>
-
-
-            <!-- CARD SELIBI -->
-            <div class="col-md-3" style="margin-top: 80;">
-                <div class="card h-100">
-                    <img src="SELIBI.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="SELIBI">
-
-                    <div class="card-body p-2">
-                        <h5 class="card-title fs-6 mb-2">SELIBI</h5>
-
-                        <p class="card-text small mb-0">
-                            📚 SELIBI 2026!
-
-                            A Semana do Livro e da Biblioteca (SELIBI) da rede
-                            SESI-SP já começou! Este ano, o evento celebra o
-                            protagonismo estudantil e o prazer da leitura com
-                            uma programação especial para todas as turmas.
-                        </p>
-                        <div class="btn-group" role="group" aria-label="Basic outlined example"
-                            style="width: 15px; height: 30px; margin-top: 100px;">
-                            <button type="button" class="btn btn-outline-dark btn-sm">🗑️</button>
-                            <button type="button" class="btn btn-outline-dark btn-sm">✎</button>
-                        </div>
-                    </div>
-
-                    <div class="card-footer p-2">
-                        <small class="text-body-secondary">
-
-                        </small>
-                    </div>
+                <div class="col-12">
+                    <label for="imagem" class="form-label">Imagem</label>
+                    <input type="file" class="form-control" id="imagem" name="imagem">  
                 </div>
+                <div class="col-12">
+                    <label for="coluna_id" class="form-label">Coluna</label>
+                    <select class="form-select" id="id_coluna" name="id_coluna">
+                        @foreach ($colunas as $coluna)
+                            <option value="{{ $coluna->id }}">{{ $coluna->descricao }}</option>
+                        @endforeach
+                    </select>
+                
+
+                <button type="button" class="btn btn-primary mt-3" id="salvar">Salvar</button>
+
+
             </div>
 
         </div>
+
     </div>
 
-@endsection
+
+
+
+
+</html>
