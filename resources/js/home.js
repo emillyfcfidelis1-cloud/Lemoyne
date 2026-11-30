@@ -3,18 +3,18 @@
 });
 
 function deleta_card(card_id) {
-    let card_id = $.cookie('card_id');
+    let funcionario_id = $.cookie('funcionario_id');
     let token = $.cookie('token');
 
     $.ajax({
         type: "DELETE",
         url: "/api/deletar_card",
         data: {
-            id: id_card,
+            id: card_id,
             funcionario_id: funcionario_id,
             token: token
         },
-        dataType: "dataType",
+        dataType: "json",
         success: function (response) {
             if (response.erro == 'n') {
                 Swal.fire({
@@ -35,3 +35,5 @@ function deleta_card(card_id) {
     });
 
 }
+
+window.deleta_card = deleta_card;

@@ -16,6 +16,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <title>Document</title>
 </head>
+@vite('resources/js/home.js')
 <body>
   
     @if($sou_aluno == 'N'):
@@ -36,6 +37,7 @@
                         <h5 class="card-title">{{($d['nome'])}}</h5>
                         <p class="card-text">{{($d['descricao'])}}</p>
                         <a href="#" class="btn btn-primary">Editar</a>
+                        <button type="button" onclick="deleta_card({{ $d['id'] }})" class="btn btn-primary">Excluir</button>
                     </div>
                 </div>
             </div>
