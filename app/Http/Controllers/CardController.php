@@ -88,23 +88,24 @@ class CardController extends Controller
             'id' => 'required|integer',
         ]);
 
-        try {
+      
             $card = card::find($request->id);
             if ($card){
-                if($card -> imagem != null){
+                if($card->imagem != null){
                     \Storage::Disk('public')->delete($card);
                 }
 
+                 $card->delete();
+                 return response()->json(['message' => 'Card deletado com sucesso!', 'erro' => 'n'], 200);
+                }else{
+                     
+                    return response()->json(['message' => 'Card não encontrado!', 'erro' => 's'], 200);
                 }
+           
 
-            }
-            $card->delete();
-
-            return response()->json(['message' => 'Card deletado com sucesso!', 'erro' => 'n'], 200);
-        } catch (\throwable $th) {
-            return response()->json(['message' => 'Erro ao deletar card ', 'erro' => 's', 'msg_erro' => $th->getMessage(), 'erro' => 's'], 200);
-        }
-    }
+           
+    } 
+    
 
     public function card_cadastro_html(Request $request)
     {

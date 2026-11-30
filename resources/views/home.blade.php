@@ -21,7 +21,7 @@
   
     @if($sou_aluno == 'N'):
     <a href="{{ route('cadastro_aviso') }}" class="btn btn-primary" style="margin-left: 20px;">Cadastrar Aviso</a>
-     <h3 class="text-center mb-4">Bem-vindo ao Painel de Avisos - Sesi-SP, {{$funcionario->nome }}!</h3>
+     <h3 class="text-center mb-4">Bem-vindo ao Painel de Avisos!</h3>
     @else
     <h2 class="text-center mt-5">Você não tem permissão para cadastrar avisos.</h2>
     <h2>Sou Aluno</h2>
@@ -37,7 +37,7 @@
                         <h5 class="card-title">{{($d['nome'])}}</h5>
                         <p class="card-text">{{($d['descricao'])}}</p>
                         <a href="#" class="btn btn-primary">Editar</a>
-                        <button type="button" onclick="deleta_card({{ $d['id'] }})" class="btn btn-primary">Excluir</button>
+                      <button type="button" onclick="deleta_card({{ $d['id'] }})" class="btn btn-primary">Excluir</button>
                     </div>
                 </div>
             </div>
