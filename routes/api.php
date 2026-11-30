@@ -25,6 +25,9 @@ Route::get('/listar_card', [CardController::class, 'listar_card'])->name('listar
 Route::post('/card_cadastro', [CardController::class, 'card_cadastro'])->middleware(LoginApiMiddleware::class);
 Route::put('/alterar_card', [CardController::class, 'alterar_card'])->name('alterar_card')->middleware(LoginApiMiddleware::class);
 Route::delete('/deletar_card', [CardController::class, 'deletar_card'])->name('deletar_card')->middleware(LoginApiMiddleware::class);
+Route::put('/editar_card', [CardController::class, 'editar_card'])->name('editar_card')->middleware(LoginApiMiddleware::class);
+
+
 
 Route::post('/login', [FuncionarioController::Class, 'login']);
 Route::post('/logout', [FuncionarioController::Class, 'logout']);

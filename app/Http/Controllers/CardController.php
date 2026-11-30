@@ -114,4 +114,55 @@ class CardController extends Controller
 
         return view('cadastro_aviso')->with('colunas', $colunas);
     }
+
+    public function editar_card_html (Request $request,$id)
+    {
+        $card = card::find($id)
+        
+        if($card){
+        $colunas = coluna::all();
+        return view ('editar_card')->with('colunas', $colunas);
+        }
+        return redirect()->route('home')
+        
+    }
+
+    public function editar_card (Request $request){
+        
+        $request->validate([
+            'descricao' => 'required',
+            'nome' => 'required',
+            'id_coluna' => 'required',
+
+        ]);
+
+        try {
+
+            $card = card::find($request->card_id);
+            if(!$card){
+                return response()->json['message' => 'Erro ao cadastrar card: ', 'erro' => 's', 'msg_erro' => $th->getMessage()]
+            }
+            if ($request->hasFile('imagem')) {
+                if($card->imagem != null){
+                    Storage::disk('public')->delete($card->imagem)
+                }
+                //   dd("AQUI CHEGUEI");
+                $imagem = $request->file('imagem');
+                $caminho = $imagem->store('imagens', 'public');
+                $card->imagem = $caminho;
+            }
+
+            $card->descricao = $request->descricao;
+            $card->nome = $request->nome;
+            $card->id_funcionario = $request->funcionario_id;
+            $card->id_coluna = $request->id_coluna;
+
+            $card->save();
+
+            return response()->json(['message' => 'Card cadastrado com sucesso!', 'erro' => 'n'], 200);
+
+        } catch (\trowable $th) {
+            return response()->json(['message' => 'Erro ao cadastrar card: ', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
+        } 
+    }
 }

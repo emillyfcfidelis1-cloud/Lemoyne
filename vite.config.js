@@ -7,7 +7,7 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/home.js', 'resources/js/app.js', 'resources/js/login.js', 'resources/js/aviso.js',
-                'resources/js/coluna.js'
+                'resources/js/coluna.js', 'resources/js/editar_card'
             ],
             refresh: true,
             fonts: [

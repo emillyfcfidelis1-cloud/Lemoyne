@@ -49,9 +49,14 @@
 
 
             </div>
+            <input type="hidden" id="id_card" name="id_card"
+            value="{{ $card ['id'] }}">
+            <img src="{{ Storage::url($card['imagem']) }}"
+            style="max-width: 250px; max-height: 250px;"
+            alt="imagem do card">
 
         </div>
-
+ 
     </div>
 
 

@@ -16,7 +16,7 @@
         integrity="sha512-3j3VU6WC5rPQB4Ld1jnLV7Kd5xr+cq9avvhwqzbH/taCRNURoeEpoPBK9pDyeukwSxwRPJ8fDgvYXd6SkaZ2TA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <title>Document</title>
-    @vite('resources/js/aviso.js')
+    @vite('resources/js/editar_card.js')
 </head>
 
 <body>
@@ -30,7 +30,7 @@
                 </div>
                 <div class="col-12">
                     <label for="descricao" class="form-label">Descrição</label>
-                    <textarea class="form-control" id="descricao" name="descricao"></textarea>
+                    <textarea class="form-control" value={{ $card['descricao'] }} id="descricao" name="descricao"></textarea>
                 </div>
                 <div class="col-12">
                     <label for="imagem" class="form-label">Imagem</label>
@@ -40,7 +40,13 @@
                     <label for="coluna_id" class="form-label">Coluna</label>
                     <select class="form-select" id="id_coluna" name="id_coluna">
                         @foreach ($colunas as $coluna)
+                        @if ($coluna['id'] == $coluna['coluna_id'])
+                        
+                            <option value="{{ $coluna->id }}" selected>{{ $coluna->descricao }}</option>
+                        @else
                             <option value="{{ $coluna->id }}">{{ $coluna->descricao }}</option>
+                        @endif
+                        
                         @endforeach
                     </select>
 
