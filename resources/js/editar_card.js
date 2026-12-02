@@ -1,5 +1,5 @@
 $(document).ready(function () {
-     $("#salvar").click(function () {
+    $("#salvar").click(function () {
 
 
         let file = $("#imagem")[0].files[0];
@@ -17,15 +17,20 @@ $(document).ready(function () {
         console.log(token);
         console.log(funcionario_id);
         if (file) {
-            formData.append("nome", $("#titulo").val());
-            formData.append("descricao", $("#descricao").val());
-            formData.append("funcionario_id", funcionario_id);
-            formData.append("token", token);
-            formData.append("id_coluna", $("#id_coluna").val());
+
             formData.append("imagem", file);
-            formData.append("id_card")
 
         }
+
+        formData.append("nome", $("#titulo").val());
+        formData.append("descricao", $("#descricao").val());
+        formData.append("funcionario_id", funcionario_id);
+        formData.append("token", token);
+        formData.append("id_coluna", $("#id_coluna").val());
+        formData.append("card_id", $("#id_card").val());
+
+
+
         $.ajax({
 
             type: "PUT",
@@ -42,6 +47,7 @@ $(document).ready(function () {
                     }).then(() => {
                         window.location.reload();
                     });
+
                 } else {
                     Swal.fire({
                         icon: 'error',

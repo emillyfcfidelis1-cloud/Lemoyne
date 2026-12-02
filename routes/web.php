@@ -19,4 +19,4 @@ Route::get('/login_principal', [FuncionarioController::class, 'cadastro_html'])-
 Route::get('/login', [LoginController::class, 'mostrarlogin'])->name('login');
 Route::get('/home', [HomeController::class, 'mostrarhome'])->name('home')->middleware(SouAlunoMiddleware::class);
 Route::get('/coluna_cadastro', [ColunaController::class, 'coluna_cadastro'])->name('coluna_cadastro');
-Route::get('/editar_card_html/{id}', [CardController::class, 'editar_card']);
+Route::get('/editar_card_html/{id}', [CardController::class, 'editar_card_html'])->name('editar_card');

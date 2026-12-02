@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="e">
 
@@ -43,24 +44,20 @@
                             <option value="{{ $coluna->id }}">{{ $coluna->descricao }}</option>
                         @endforeach
                     </select>
-                
+                </div>
+
+                <div class="col-12 mt-2">
+                    <a href="{{ route('coluna_cadastro') }}" class="btn btn-secondary">
+                        Cadastrar Coluna
+                    </a>
+                </div>
 
                 <button type="button" class="btn btn-primary mt-3" id="salvar">Salvar</button>
 
-
             </div>
-            <input type="hidden" id="id_card" name="id_card"
-            value="{{ $card ['id'] }}">
-            <img src="{{ Storage::url($card['imagem']) }}"
-            style="max-width: 250px; max-height: 250px;"
-            alt="imagem do card">
-
         </div>
- 
     </div>
 
-
-
-
+</body>
 
 </html>

@@ -19,6 +19,7 @@ class LoginApiMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     { 
+    
         if($request->has('token') && $request->has('funcionario_id')){
             $token = FuncionarioToken::where('funcionario_id', $request->funcionario_id)
             ->where('token', $request->token)
@@ -28,8 +29,10 @@ class LoginApiMiddleware
                 return $next($request);
                 
             }  
+          
         return response()->json(['message' => 'Token inválido ou expirado', 'erro' => 's'], 200);
     }else{
+         
         return response()->json(['message' => 'Token não fornecido', 'erro' => 's'], 200);
         }
     }

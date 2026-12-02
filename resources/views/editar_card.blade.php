@@ -26,11 +26,11 @@
             <div class="col-8 row justify-content-center d-flex align-items-center">
                 <div class="col-12">
                     <label for="titulo">Título:</label>
-                    <input type="text" class="form-control" id="titulo" name="titulo">
+                    <input type="text" value="{{ $card['nome'] }}" class="form-control" id="titulo" name="titulo">
                 </div>
                 <div class="col-12">
                     <label for="descricao" class="form-label">Descrição</label>
-                    <textarea class="form-control" value={{ $card['descricao'] }} id="descricao" name="descricao"></textarea>
+                    <textarea class="form-control" value="{{ $card['descricao'] }}" id="descricao" name="descricao">{{ $card['descricao'] }}</textarea>
                 </div>
                 <div class="col-12">
                     <label for="imagem" class="form-label">Imagem</label>
@@ -40,11 +40,11 @@
                     <label for="coluna_id" class="form-label">Coluna</label>
                     <select class="form-select" id="id_coluna" name="id_coluna">
                         @foreach ($colunas as $coluna)
-                        @if ($coluna['id'] == $coluna['coluna_id'])
+                        @if ($card['id_coluna'] == $coluna['id'])
                         
-                            <option value="{{ $coluna->id }}" selected>{{ $coluna->descricao }}</option>
+                            <option value="{{ $coluna['id'] }}" selected>{{ $coluna['descricao'] }}</option>
                         @else
-                            <option value="{{ $coluna->id }}">{{ $coluna->descricao }}</option>
+                            <option value="{{ $coluna['id'] }}">{{ $coluna['descricao'] }}</option>
                         @endif
                         
                         @endforeach
@@ -57,4 +57,9 @@
                         </div>
                 </div>
          </div>
+          <input type="hidden" id="id_card" name="id_card"
+            value="{{ $card ['id'] }}">
+            <img src="{{ Storage::url($card['imagem']) }}"
+            style="max-width: 250px; max-height: 250px;"
+            alt="imagem do card">
 </html>

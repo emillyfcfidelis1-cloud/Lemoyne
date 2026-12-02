@@ -88,24 +88,21 @@ class CardController extends Controller
             'id' => 'required|integer',
         ]);
 
-      
-            $card = card::find($request->id);
-            if ($card){
-                if($card->imagem != null){
-                    \Storage::Disk('public')->delete($card);
-                }
+        $card = card::find($request->id);
+        if ($card) {
+            if ($card->imagem != null) {
+                \Storage::Disk('public')->delete($card);
+            }
 
-                 $card->delete();
-                 return response()->json(['message' => 'Card deletado com sucesso!', 'erro' => 'n'], 200);
-                }else{
-                     
-                    return response()->json(['message' => 'Card não encontrado!', 'erro' => 's'], 200);
-                }
-           
+            $card->delete();
 
-           
-    } 
-    
+            return response()->json(['message' => 'Card deletado com sucesso!', 'erro' => 'n'], 200);
+        } else {
+
+            return response()->json(['message' => 'Card não encontrado!', 'erro' => 's'], 200);
+        }
+
+    }
 
     public function card_cadastro_html(Request $request)
     {
@@ -115,20 +112,23 @@ class CardController extends Controller
         return view('cadastro_aviso')->with('colunas', $colunas);
     }
 
-    public function editar_card_html (Request $request,$id)
+    public function editar_card_html(Request $request, $id)
     {
-        $card = card::find($id)
-        
-        if($card){
-        $colunas = coluna::all();
-        return view ('editar_card')->with('colunas', $colunas);
+        $card = card::find($id);
+       
+        if ($card) {
+            $colunas = coluna::all();
+
+            return view('editar_card')->with('colunas', $colunas)->with('card', $card);
         }
-        return redirect()->route('home')
-        
+
+        return redirect()->route('home');
+
     }
 
-    public function editar_card (Request $request){
-        
+    public function editar_card(Request $request)
+    {
+
         $request->validate([
             'descricao' => 'required',
             'nome' => 'required',
@@ -139,12 +139,12 @@ class CardController extends Controller
         try {
 
             $card = card::find($request->card_id);
-            if(!$card){
-                return response()->json['message' => 'Erro ao cadastrar card: ', 'erro' => 's', 'msg_erro' => $th->getMessage()]
+            if (! $card) {
+                return response()->json(['message' => 'Erro ao cadastrar card: ', 'erro' => 's'], 200);
             }
             if ($request->hasFile('imagem')) {
-                if($card->imagem != null){
-                    Storage::disk('public')->delete($card->imagem)
+                if ($card->imagem != null) {
+                    Storage::disk('public')->delete($card->imagem);
                 }
                 //   dd("AQUI CHEGUEI");
                 $imagem = $request->file('imagem');
@@ -163,6 +163,6 @@ class CardController extends Controller
 
         } catch (\trowable $th) {
             return response()->json(['message' => 'Erro ao cadastrar card: ', 'erro' => 's', 'msg_erro' => $th->getMessage()], 200);
-        } 
+        }
     }
 }
